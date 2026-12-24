@@ -77,7 +77,7 @@ function wav(P, tune, R = 22050) {
   const o = Buffer.alloc(44 + S * 2);
   o.write('RIFF', 0); o.writeUInt32LE(36 + S * 2, 4); o.write('WAVEfmt ', 8); o.writeUInt32LE(16, 16); o.writeUInt16LE(1, 20); o.writeUInt16LE(1, 22);
   o.writeUInt32LE(R, 24); o.writeUInt32LE(R * 2, 28); o.writeUInt16LE(2, 32); o.writeUInt16LE(16, 34); o.write('data', 36); o.writeUInt32LE(S * 2, 40);
-  for (let i = 0; i < S; i++) o.writeInt16LE(Math.round(x[i] / peak * 29000 * Math.min(1, (S - i) / (R * .8))), 44 + i * 2);
+  for (let i = 0; i < S; i++) o.writeInt16LE(Math.round(x[i] / peak * 29000), 44 + i * 2);
   return o;
 }
 

@@ -56,6 +56,8 @@ const tests = {
     P.notes.forEach((n, i) => { s.draw(n.t + .01); assert.strictEqual(lit(), i + 1); });
     const last = P.notes.at(-1); s.draw(last.t + .01); const during = s.px.slice(); s.draw(last.t + last.d + .01); assert.notDeepStrictEqual(during, s.px);
     const over = s.px.slice(); s.draw(P.seconds); assert.deepStrictEqual(over, s.px, 'moves after the end');
+    const corner = (first, at) => { const q = g.scene(g.plan(fake(t.notes.map((_, i) => i ? +(i === t.notes.length - 1) : first)), t)), out = []; q.draw(at); for (let y = 10; y < 26; y++) for (let x = 330; x < 400; x++) out.push(q.px[(y * 400 + x) * 4]); return out; };
+    assert.deepStrictEqual(corner(0, last.t + .01), corner(2, last.t + .01), 'the last note shows its own count'); assert.notDeepStrictEqual(corner(0, P.seconds), corner(2, P.seconds), 'the end shows the total');
     for (let i = 0; i < P.notes.length; i++) assert.strictEqual(s.at(14 + i * (400 - 36) / P.notes.length + 1.5), i);
     assert.deepStrictEqual([s.at(2), s.at(399)], [-1, -1]);
   },
