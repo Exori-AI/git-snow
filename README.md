@@ -42,7 +42,7 @@ Months follow the author date. Merge commits are left out. In a big repo one fla
 
 `node test.js` builds throwaway repos and tries to break the tool. I also broke the tool in 24 ways on purpose. The first version of the tests missed three of the first 17, the current one catches all 24.
 
-Those tests use a stand-in for the browser, and that hid two faults: on a phone the page was tiny, and tapping a flake did nothing. I found both by opening the page in headless Chrome, and fixed them the same day. Running it on 16 well-known projects showed a third: it missed 64 of the 417 reverts the rule finds now, and drew 12 of those as fixes. My test had the same narrow rule in it as the code. I read all 64 subjects, and each one is a revert.
+Those tests use a stand-in for the browser, and that hid three faults. On a phone the page was tiny, tapping a flake did nothing, and the picture jumped when the text under it grew. I found them by opening the page in headless Chrome and Firefox, and fixed them the same day. Running it on 16 well-known projects showed a fourth: it missed 64 of the 417 reverts the rule finds now, and drew 12 of those as fixes. My test had the same narrow rule in it as the code. I read all 64 subjects, and each one is a revert.
 
 The page passes the same checks in headless Firefox 159, in a desktop and a phone-sized window. I haven't tried Safari or a real phone, so if it looks wrong in yours, please open an issue.
 
