@@ -128,7 +128,7 @@ function png(s, k = 4) {
 const page = D => `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width"><title>git snow</title>
-<style>body{margin:0;background:#0a0e26;color:#c8d0e6;font:15px/1.5 ui-monospace,monospace;display:grid;place-items:center;min-height:100vh}main{width:min(96vw,1600px,max(300px,(100vh - 10em)*16/9))}canvas{width:100%;image-rendering:pixelated;display:block}@media(max-width:800px){canvas{image-rendering:auto}}#say{min-height:4.5em;padding:.6em .2em;white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit;color:inherit;background:none;border:1px solid #445;padding:.2em .8em;cursor:pointer}</style>
+<style>body{margin:0;background:#0a0e26;color:#c8d0e6;font:15px/1.5 ui-monospace,monospace;display:grid;place-items:start center}main{width:min(96vw,1600px,max(300px,(100vh - 10em)*16/9))}canvas{width:100%;image-rendering:pixelated;display:block}@media(max-width:800px){canvas{image-rendering:auto}}#say{min-height:4.5em;padding:.6em .2em;white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit;color:inherit;background:none;border:1px solid #445;padding:.2em .8em;cursor:pointer}</style>
 <main><canvas id="c" width="400" height="225" role="img"></canvas><div id="say"></div><button id="again">let it snow again</button></main>
 <script>
 const D=${JSON.stringify(D).replace(/</g, '\\u003c')};
