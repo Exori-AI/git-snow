@@ -1,0 +1,9 @@
+{
+  "name": "git-snow",
+  "version": "1.0.0",
+  "description": "Turns a git repo's fixes and reverts of the last 12 months into snow",
+  "license": "MIT",
+  "bin": { "git-snow": "git-snow.js" },
+  "scripts": { "test": "node test.js" },
+  "private": true
+}
