@@ -4,7 +4,7 @@ Every commit that fixes or undoes something becomes a snowflake. Twelve houses, 
 
 ![curl's last 12 months as snow](example.png)
 
-(curl, on 2026-12-24. A deep drift isn't a bad repo. It means people fix things and say so.)
+[Watch it fall](https://exori-ai.github.io/git-snow/) (curl, on 2026-12-24). A deep drift isn't a bad repo. It means people fix things and say so.
 
 ## Run it
 
