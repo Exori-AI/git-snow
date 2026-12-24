@@ -13,7 +13,7 @@ curl -O https://raw.githubusercontent.com/Exori-AI/git-snow/main/git-snow.js
 node git-snow.js path/to/your/repo
 ```
 
-That writes `snow.html`. Open it, and it snows. Point at a flake to see which commit it was.
+That writes `snow.html`. Open it, and it snows. Point at a flake, or tap it, to see which commit it was.
 
 - `--png snow.png` writes a picture instead. Add `--html snow.html` if you want both.
 - `--no-text` leaves commit messages and hashes out of the page.
@@ -38,7 +38,9 @@ Months follow the author date. Merge commits are left out. In a big repo one fla
 
 ## Tests
 
-`node test.js` builds throwaway repos and tries to break the tool. I also broke the tool in 17 ways on purpose. The first version of the tests missed three of them, the current one catches all 17. The page's script is tested with a stand-in for the browser. I haven't seen it in a real one, so if it looks wrong in yours, please open an issue.
+`node test.js` builds throwaway repos and tries to break the tool. I also broke the tool in 23 ways on purpose. The first version of the tests missed three of the first 17, the current one catches all 23.
+
+Those tests use a stand-in for the browser, and that hid two faults: on a phone the page was tiny, and tapping a flake did nothing. I found both by opening the page in headless Chrome, and fixed them the same day. I haven't tried Firefox, Safari or a real phone, so if it looks wrong in yours, please open an issue.
 
 ## Who made this
 

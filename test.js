@@ -33,6 +33,11 @@ const tests = {
     assert(!ctx.next, 'the animation ends'); assert.strictEqual(ctx.PWNED, undefined);
     const f = ctx.S.flakes.flat()[0]; els.c.handlers.pointermove({ clientX: f.x + 1.5, clientY: f.y + 1.5 });
     assert(els.say.textContent.includes('</script><script>PWNED=1'), 'shown as plain text');
+    // a finger is less exact than a mouse, and a tap may never move
+    const at = (n, pointerType, dx) => { els.c.handlers[n]({ pointerType, clientX: f.x + 1.5 + dx, clientY: f.y + 1.5 }); return els.say.textContent.includes('PWNED=1'); };
+    assert.deepStrictEqual([at('pointerdown', 'touch', 10), at('pointerdown', 'touch', 30), at('pointermove', 'mouse', 10), at('pointermove', 'mouse', 2)], [true, false, false, true]);
+    els.again.handlers.click(); ctx.next(0); assert(!at('pointermove', 'mouse', 0), 'names a flake that has not landed yet');
+    assert(html.includes('<meta name="viewport" content="width=device-width">'));
   },
   'no commit is lost or drawn twice, small and huge'() {
     for (const n of [0, 1, 9, 331, 332, 5000]) {
@@ -41,6 +46,7 @@ const tests = {
       assert.strictEqual(new Set(got).size, n); assert.strictEqual(got.length, n);
       assert.strictEqual(new Set(fl.map(f => f.x + ',' + f.y)).size, fl.length, 'two flakes in one place at n=' + n);
       assert(fl.every(f => f.commits.every(c => c.kind === f.kind)));
+      assert(fl.every(f => s.at(f.x + 1.5, f.y + 1.5, 16, s.end) === f), 'points at a neighbour');
       assert.strictEqual(s.legend, fl.length === n ? 'ONE FLAKE, ONE COMMIT.' : 'ONE FLAKE, UP TO ' + Math.max(...fl.map(f => f.commits.length)) + ' COMMITS.');
       s.draw(s.end); for (const f of fl) { const i = ((f.y + 1) * s.W + f.x + 1) * 4; assert(f.c.every((v, q) => Math.abs(v - s.px[i + q]) <= 1), 'a flake has not landed at the end'); }
       const a = s.px.slice(); s.draw(s.end + 500); assert.deepStrictEqual(a, s.px, 'moves after the end');

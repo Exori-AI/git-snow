@@ -106,7 +106,11 @@ function scene(D) {
         if (down) text(s, left(i) + ((30 - tw(s)) / 2 | 0), top - 10, [255, 255, 255]);
       });
     },
-    at(x, y) { for (const fl of flakes) for (const f of fl) if (x >= f.x && x < f.x + 3 && y >= f.y && y < f.y + 3) return f; return null; },
+    at(x, y, reach, t) { // the nearest flake within reach that has landed by t: on a phone a flake is about 3 px wide
+      let best = null, far = 1.5 + reach;
+      flakes.forEach((fl, i) => fl.forEach((f, n) => { const d = Math.max(Math.abs(x - f.x - 1.5), Math.abs(y - f.y - 1.5)); if (d < far && t >= startOf(i, n, fl.length) + LAND) { best = f; far = d; } }));
+      return best;
+    },
   };
 }
 
@@ -123,20 +127,22 @@ function png(s, k = 4) {
 // Commit subjects are other people's text: they go in as JSON with every < escaped, and reach the page only through textContent.
 const page = D => `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>git snow</title>
-<style>body{margin:0;background:#0a0e26;color:#c8d0e6;font:15px/1.5 ui-monospace,monospace;display:grid;place-items:center;min-height:100vh}main{width:min(96vw,1600px,170vh)}canvas{width:100%;image-rendering:pixelated;display:block}#say{min-height:4.5em;padding:.6em .2em;white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit;color:inherit;background:none;border:1px solid #445;padding:.2em .8em;cursor:pointer}</style>
+<meta name="viewport" content="width=device-width"><title>git snow</title>
+<style>body{margin:0;background:#0a0e26;color:#c8d0e6;font:15px/1.5 ui-monospace,monospace;display:grid;place-items:center;min-height:100vh}main{width:min(96vw,1600px,max(300px,(100vh - 10em)*16/9))}canvas{width:100%;image-rendering:pixelated;display:block}@media(max-width:800px){canvas{image-rendering:auto}}#say{min-height:4.5em;padding:.6em .2em;white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit;color:inherit;background:none;border:1px solid #445;padding:.2em .8em;cursor:pointer}</style>
 <main><canvas id="c" width="400" height="225" role="img"></canvas><div id="say"></div><button id="again">let it snow again</button></main>
 <script>
 const D=${JSON.stringify(D).replace(/</g, '\\u003c')};
 const S=(${scene.toString()})(D);
-const cv=document.getElementById('c'),say=document.getElementById('say'),cx=cv.getContext('2d'),hint='Point at a flake to see what it was.';
+const cv=document.getElementById('c'),say=document.getElementById('say'),cx=cv.getContext('2d'),hint='Point at a flake, or tap it, to see what it was.';
 cv.setAttribute('aria-label',S.total+' fixes and reverts in 12 months, drawn as snow on twelve houses');
-const show=t=>{S.draw(t);cx.putImageData(new ImageData(S.px,S.W,S.H),0,0)};
+let shown=0;
+const show=t=>{shown=t;S.draw(t);cx.putImageData(new ImageData(S.px,S.W,S.H),0,0)};
 let t0=null,run=0;
 const go=()=>{const id=++run;t0=null;const step=now=>{if(id!==run)return;if(t0===null)t0=now;const t=(now-t0)/1000*30;show(Math.min(t,S.end));if(t<S.end)requestAnimationFrame(step)};requestAnimationFrame(step)};
 say.textContent=hint;
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),f=S.at((e.clientX-r.left)/r.width*S.W,(e.clientY-r.top)/r.height*S.H);
-say.textContent=f?f.commits.slice(0,3).map(c=>[c.date,c.hash,c.text].filter(Boolean).join('  ')).join('\\n')+(f.commits.length>3?'\\nand '+(f.commits.length-3)+' more':''):hint});
+const tell=e=>{const r=cv.getBoundingClientRect(),k=S.W/r.width,f=S.at((e.clientX-r.left)*k,(e.clientY-r.top)*k,(e.pointerType==='mouse'?2:16)*k,shown);
+say.textContent=f?f.commits.slice(0,3).map(c=>[c.date,c.hash,c.text].filter(Boolean).join('  ')).join('\\n')+(f.commits.length>3?'\\nand '+(f.commits.length-3)+' more':''):hint};
+cv.addEventListener('pointermove',tell);cv.addEventListener('pointerdown',tell);
 document.getElementById('again').addEventListener('click',go);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)show(S.end);else go();
 </script></html>
