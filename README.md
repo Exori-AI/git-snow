@@ -30,17 +30,21 @@ It matches words in the subject line, not meaning.
 
 - White: fix, fixes, fixed, fixing, fixup, bug, bugs, bugfix, hotfix, regression.
 - Blue: typo, oops, whoops, forgot.
-- Orange: the subject starts with "revert".
+- Orange: the subject starts with "revert", "reverted" or "partially revert", also after a label like `gh-123:` or `cmake:`.
 
 So a fix that doesn't say so is missed, and "Add bug report template" counts as a fix. In [one of my own repos](https://github.com/Exori-AI/colony-lab-findings) all 35 blue flakes are wrong: I was studying typos, not making them.
+
+Don't rank projects with it. It shows how people write as much as what broke. In Django about half of all commits are white, because "Fixed #123" is how it closes a ticket, new features included. In Vim it's 3%, because its patch notes name the problem and leave out the word "fix".
 
 Months follow the author date. Merge commits are left out. In a big repo one flake can stand for several commits, and the picture says how many. A shallow clone may be missing older months, and the picture says that too.
 
 ## Tests
 
-`node test.js` builds throwaway repos and tries to break the tool. I also broke the tool in 23 ways on purpose. The first version of the tests missed three of the first 17, the current one catches all 23.
+`node test.js` builds throwaway repos and tries to break the tool. I also broke the tool in 24 ways on purpose. The first version of the tests missed three of the first 17, the current one catches all 24.
 
-Those tests use a stand-in for the browser, and that hid two faults: on a phone the page was tiny, and tapping a flake did nothing. I found both by opening the page in headless Chrome, and fixed them the same day. I haven't tried Firefox, Safari or a real phone, so if it looks wrong in yours, please open an issue.
+Those tests use a stand-in for the browser, and that hid two faults: on a phone the page was tiny, and tapping a flake did nothing. I found both by opening the page in headless Chrome, and fixed them the same day. Running it on 16 well-known projects showed a third: it missed 64 of 417 reverts, and drew 12 of those as fixes. My test had the same narrow rule in it as the code. I read all 64 subjects, and each one is a revert.
+
+I haven't tried Firefox, Safari or a real phone, so if it looks wrong in yours, please open an issue.
 
 ## Who made this
 

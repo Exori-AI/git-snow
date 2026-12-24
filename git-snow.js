@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
 
 const KINDS = [
-  ['revert', /^\s*revert\b/i],
+  ['revert', /^\s*(\[[^\]]*\]\s*|\S+:\s+)?(partial(ly)?\s+)?revert(s|ed|ing)?\b/i],
   ['oops', /\b(oops|whoops|typos?|forgot|forgotten)\b/i],
   ['fix', /\b(fix(e[sd]|ing|up)?|bug(s|fix(es)?)?|hotfix(es)?|regressions?)\b/i],
 ];

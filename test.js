@@ -10,7 +10,7 @@ const run = (...a) => spawnSync('node', [tool, ...a], { encoding: 'utf8', cwd: t
 const now = new Date(Date.UTC(2026, 11, 24));
 const tests = {
   'words'() {
-    for (const [s, k] of [['fix: x', 'fix'], ['Fixes #12', 'fix'], ['Revert "fix typo"', 'revert'], ['fix typo', 'oops'], ['bugfix for y', 'fix'], ['prefix the path', undefined], ['add fixture', undefined], ['debug output', undefined], ['Reverted the plan', undefined], ['', undefined]]) assert.strictEqual(g.kindOf(s), k, s);
+    for (const [s, k] of [['fix: x', 'fix'], ['Fixes #12', 'fix'], ['Revert "fix typo"', 'revert'], ['fix typo', 'oops'], ['bugfix for y', 'fix'], ['prefix the path', undefined], ['add fixture', undefined], ['debug output', undefined], ['Reverted "Fixed #1 -- a bug"', 'revert'], ['gh-12: Revert "fix y"', 'revert'], ['[docs] partially revert z', 'revert'], ['explain how to revert', undefined], ['fix: a crash on revert', 'fix'], ['reversion of x', undefined], ['', undefined]]) assert.strictEqual(g.kindOf(s), k, s);
   },
   'months over a year boundary'() {
     const m = g.monthList(new Date(Date.UTC(2027, 0, 31)));
