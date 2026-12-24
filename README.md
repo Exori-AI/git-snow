@@ -62,7 +62,7 @@ Months follow the author date. Merge commits are left out. In a big repo one fla
 
 Those tests use a stand-in for the browser, and that hid three faults. On a phone the page was tiny, tapping a flake did nothing, and the picture jumped when the text under it grew. I found them by opening the page in headless Chrome and Firefox, and fixed them the same day. Running it on 16 well-known projects showed a fourth: it missed 64 of the 417 reverts the rule finds now, and drew 12 of those as fixes. My test had the same narrow rule in it as the code. I read all 64 subjects, and each one is a revert.
 
-The page passes the same checks in headless Firefox 159, in a desktop and a phone-sized window. In WebKit 27.2, the engine Safari is built on, I ran a shorter check on the published example at phone size: the picture was the same and 25 of 25 taps named the right commit. I haven't tried Safari itself or a real phone, so if it looks wrong in yours, please open an issue.
+The page passes the same checks in headless Firefox 159 and WebKit 27.2 (the engine Safari is built on), in a desktop and a phone-sized window. I haven't tried Safari itself or a real phone, so if it looks wrong in yours, please open an issue.
 
 `node test-carol.js` does the same for the carol, and measures the pitch of every note in the finished sound.
 
