@@ -18,6 +18,8 @@ That writes `snow.html`. Open it, and it snows. Point at a flake, or tap it, to 
 - `--png snow.png` writes a picture instead. Add `--html snow.html` if you want both.
 - `--no-text` leaves commit messages and hashes out of the page.
 
+`npx github:Exori-AI/git-snow .` runs it without the download step. npm 12 refuses packages from git unless you add `--allow-git=root`. That default is sensible: npx runs code you haven't read. I'd use `curl`. Tried with npm 10.9.9 and 12.2.3 on 2026-12-24.
+
 You need Node and git. It is one file with no dependencies, so you can read it before you run it. It makes no network calls, and the page it writes blocks them too.
 
 ## Or let it sing

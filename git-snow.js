@@ -165,7 +165,7 @@ function main(argv) {
   const s = scene(D);
   if (html) fs.writeFileSync(html, page(D));
   if (pic) { s.draw(s.end); fs.writeFileSync(pic, png(s)); }
-  console.log(`${s.total} fixes and reverts out of ${D.all} commits in 12 months. Wrote ${[html, pic].filter(Boolean).join(' and ')}`);
+  console.log(`${s.total} ${s.total === 1 ? 'fix or revert' : 'fixes and reverts'} out of ${D.all} commits in 12 months. Wrote ${[html, pic].filter(Boolean).join(' and ')}`);
   if (D.shallow) console.error('git-snow: this is a shallow clone, so older months may be missing (git fetch --unshallow)');
   return 0;
 }
